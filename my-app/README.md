@@ -2,104 +2,117 @@
 
 **Nome técnico:** **BiblioCRUD** (Biblioteca CRUD — Create, Read, Update, Delete)
 
-## Descrição do sistema
-
-O **BiblioCRUD** é uma aplicação web de página única (SPA) para gestão de uma biblioteca pessoal de livros. Permite cadastrar livros (título e autor), marcar status de leitura (Lido / Não lido), filtrar a lista e remover itens. Os dados são persistidos em um backend REST (API externa) e a interface usa atualizações otimistas com rollback em caso de falha.
-
-### Funcionalidades principais
-
-- **Cadastro de livros:** formulário para adicionar título, autor e status inicial (Lido ou Não lido).
-- **Listagem com filtros:** visualização por “Todos”, “Lidos” ou “Não lidos”, com contadores em cada filtro.
-- **Alteração de status:** alternar entre Lido e Não lido por livro.
-- **Exclusão:** remoção de livros da lista e do backend.
-- **Persistência:** integração com API REST (CRUD) para criar, listar, atualizar e deletar registros.
-- **Feedback de erros:** mensagens de alerta e reversão da UI quando operações de rede falham.
-
-### Stack técnica
-
-- **Frontend:** React 19, TypeScript, Vite 7
-- **HTTP:** Axios
-- **Backend:** API REST (crudcrud.com) para persistência
-
-### Estrutura do projeto
-
-- `App.tsx` — estado global, chamadas à API, filtros e modal da biblioteca
-- `BookForm` — formulário de cadastro de livro
-- `BookList` / `BookItem` — listagem e ações por item (status, delete)
-- `tipos/Book.ts` — tipo `Book` (title, author, status, _id)
+Aplicação web SPA para gerenciar uma biblioteca pessoal: cadastrar livros, marcar status de leitura (Lido / Não lido), filtrar a lista e excluir itens. Dados persistidos via API REST com interface com atualizações otimistas e rollback em caso de falha.
 
 ---
 
-# React + TypeScript + Vite
+## Funcionalidades
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+| Recurso | Descrição |
+|--------|------------|
+| **Cadastro** | Adicionar livro com título, autor e status (Lido ou Não lido) |
+| **Listagem** | Ver todos os livros com filtros: Todos, Lidos, Não lidos (com contadores) |
+| **Status** | Alternar entre Lido e Não lido por livro |
+| **Exclusão** | Remover livro da lista e do backend |
+| **Persistência** | CRUD via API REST (dados salvos no servidor) |
+| **Erros** | Mensagem de alerta e reversão da tela se a operação falhar |
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## React Compiler
+- **React 19** + **TypeScript**
+- **Vite 7** (build e dev server)
+- **Axios** (requisições HTTP)
+- **API:** [crudcrud.com](https://crudcrud.com) (backend REST)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Pré-requisitos
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- [Node.js](https://nodejs.org/) (recomendado LTS)
+- npm (já incluso no Node)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Como rodar
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Instalar dependências
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Desenvolvimento
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Abre em `http://localhost:5173` (ou outra porta indicada no terminal).
+
+### Build para produção
+
+```bash
+npm run build
+```
+
+Saída em `dist/`.
+
+### Preview do build
+
+```bash
+npm run preview
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+---
+
+## Estrutura do projeto
+
+```
+src/
+├── App.tsx              # Estado global, API, filtros e modal da biblioteca
+├── App.css
+├── main.tsx
+├── index.css
+├── components/
+│   ├── BookForm.tsx     # Formulário de cadastro (título, autor, status)
+│   ├── BookList.tsx     # Lista de livros com filtro aplicado
+│   └── BookItem.tsx     # Item da lista (exibir, inverter status, excluir)
+└── tipos/
+    └── Book.ts          # Tipo Book (title, author, status, _id?)
+```
+
+### Modelo de dados (Book)
+
+| Campo   | Tipo   | Descrição                    |
+|--------|--------|------------------------------|
+| `_id`  | string | ID no backend (opcional no cadastro) |
+| `title` | string | Título do livro             |
+| `author` | string | Autor                       |
+| `status` | `"Lido" \| "Não lido"` | Status de leitura |
+
+---
+
+## Uso da API
+
+O app usa uma URL base de API definida em `App.tsx`. Para apontar para outro backend, altere a constante `API` nesse arquivo. O endpoint deve suportar:
+
+- `GET /` — listar livros
+- `POST /` — criar livro (body: `{ title, author, status }`)
+- `PUT /:id` — atualizar livro
+- `DELETE /:id` — remover livro
+
+Respostas de criação/atualização devem incluir o campo `_id` no objeto retornado.
+
+---
+
+## Licença
+
+Projeto de estudo. Uso livre.
