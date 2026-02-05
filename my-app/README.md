@@ -1,3 +1,35 @@
+# BiblioCRUD — Sistema de Gestão de Biblioteca Pessoal
+
+**Nome técnico:** **BiblioCRUD** (Biblioteca CRUD — Create, Read, Update, Delete)
+
+## Descrição do sistema
+
+O **BiblioCRUD** é uma aplicação web de página única (SPA) para gestão de uma biblioteca pessoal de livros. Permite cadastrar livros (título e autor), marcar status de leitura (Lido / Não lido), filtrar a lista e remover itens. Os dados são persistidos em um backend REST (API externa) e a interface usa atualizações otimistas com rollback em caso de falha.
+
+### Funcionalidades principais
+
+- **Cadastro de livros:** formulário para adicionar título, autor e status inicial (Lido ou Não lido).
+- **Listagem com filtros:** visualização por “Todos”, “Lidos” ou “Não lidos”, com contadores em cada filtro.
+- **Alteração de status:** alternar entre Lido e Não lido por livro.
+- **Exclusão:** remoção de livros da lista e do backend.
+- **Persistência:** integração com API REST (CRUD) para criar, listar, atualizar e deletar registros.
+- **Feedback de erros:** mensagens de alerta e reversão da UI quando operações de rede falham.
+
+### Stack técnica
+
+- **Frontend:** React 19, TypeScript, Vite 7
+- **HTTP:** Axios
+- **Backend:** API REST (crudcrud.com) para persistência
+
+### Estrutura do projeto
+
+- `App.tsx` — estado global, chamadas à API, filtros e modal da biblioteca
+- `BookForm` — formulário de cadastro de livro
+- `BookList` / `BookItem` — listagem e ações por item (status, delete)
+- `tipos/Book.ts` — tipo `Book` (title, author, status, _id)
+
+---
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
